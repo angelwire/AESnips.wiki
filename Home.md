@@ -53,9 +53,9 @@ Overview for how to replicate the demo:
 * Add event Scripts to the events (Create, Step, Animation End)
 * The blue cowboy only uses one Sprite with one Snip. Create the Snip in the Create Event. It’s a simple Snip that should repeat.
 * The cowboy Snip has 3 Loops. Create them in the Create Event:
-** shoot_loop_with_twirl: This Loop contains the frames where the cowboy fires the pistol and twirls the gun. It does not contain the frames where the cowboy is drawing his gun or holstering his gun. The repeat count should be set to 0 because it will be altered by the user.
-** shoot_loop: This loop contains the frames where the cowboy is firing his pistol. The repeat count should be set to 0 because it will be altered by the user.
-** twirl_loop: This loop contains the frames where the cowboy is twirling his pistol. The repeat count should be set to whatever looks best because it will not be set by the user.
+>* shoot_loop_with_twirl: This Loop contains the frames where the cowboy fires the pistol and twirls the gun. It does not contain the frames where the cowboy is drawing his gun or holstering his gun. The repeat count should be set to 0 because it will be altered by the user.
+>* shoot_loop: This loop contains the frames where the cowboy is firing his pistol. The repeat count should be set to 0 because it will be altered by the user.
+>* twirl_loop: This loop contains the frames where the cowboy is twirling his pistol. The repeat count should be set to whatever looks best because it will not be set by the user.
 * A couple of the frames are set to be slower so that the cowboy has a bit of a hesitation between drawing, firing, and holstering his pistol. This should be done in the Create Event
 * In the Create Event I added a create_bullet Script to the frame where the cowboy fires the pistol
 * In the Step Event I have some code that gets the number the user pressed on the keyboard and does the following:
@@ -67,16 +67,16 @@ That’s it!
 ## Red Cowboy
 * Add event Scripts to the events (Create, Step, Animation End)
 * Create 4 Snips in the Create Event:
-** idle_snip A simple Snip where the cowboy is standing idle with his hands to his side. This Snip should repeat
-** draw_snip Another simple Snip where the cowboy is pulling the gun from his holster and pointing it forward
-** fire_snip An Snip where the cowboy is firing the gun. This Snip is a little special because you’ll need to set the idle_snip as the successor. This is easily done using the snip_create_ext(...) function. The snip_successor_transition Snip property will default to true, which is what we want
-** holster_snip Another simple Snip where the cowboy twirls the gun once and places the gun back into his holster
-*Create 2 transitions in the Create Event:
-** draw_transition From idle_snip to fire_snip using draw_snip
-** holster_transition From fire_snip to idle_snip using holster_snip
+>* idle_snip A simple Snip where the cowboy is standing idle with his hands to his side. This Snip should repeat
+>* draw_snip Another simple Snip where the cowboy is pulling the gun from his holster and pointing it forward
+>* fire_snip An Snip where the cowboy is firing the gun. This Snip is a little special because you’ll need to set the idle_snip as the successor. This is easily done using the snip_create_ext(...) function. The snip_successor_transition Snip property will default to true, which is what we want
+>* holster_snip Another simple Snip where the cowboy twirls the gun once and places the gun back into his holster
+* Create 2 transitions in the Create Event:
+>* draw_transition From idle_snip to fire_snip using draw_snip
+>* holster_transition From fire_snip to idle_snip using holster_snip
 * In the fire_snip add the create_bullet Script to the proper frame
 * Now add a Key Press - Space Bar Event
-** Add snip_play_next(fire_snip, true);
+>* Add snip_play_next(fire_snip, true);
 * In the Create Event begin the idle_snip by using snip_start()
 * That’s it! The cowboy will loop through the idle_snip until the user presses space. The cowboy will then draw the gun, fire, and place the gun back into his holster. Then he will continue the idle_snip until the user presses space again
 
