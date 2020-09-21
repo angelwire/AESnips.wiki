@@ -1,6 +1,6 @@
 AESnips is meant to be a simple Sprite-based animation system to easily have an Object swap between Sprites and play Sprite sub-images with as little programming as possible. It is meant to automate common Sprite-based animation programming.
     
-## Features:
+# Features:
 * Create Snips using a Sprite and play them with one line of code
 * Each frame in a Snip can have an independent speed relative to the others
 * Loops can set frames within a Snip to repeat a certain number of times
@@ -11,17 +11,17 @@ AESnips is meant to be a simple Sprite-based animation system to easily have an 
 * Create multiple Snips from different sub-images within a single Sprite
 * Automatically play follow-up Snips without any additional programming
 
-## Terminology:
-# Snip
+# Terminology:
+## Snip
 * A Snip is a struct. It contains a lot of properties (you can find the properties and descriptions in the AESnipBase script. Objects play Snips by switching their sprite_index to the Sprite held in the Snips.
-# Transitions
+## Transitions
 * A Transition is a struct. It is not a Snip or type of Snip, but it contains Snips. A Transition has a “to” property, a “from” property, and a “use” property. Any time an Object tries to play a Snip the Object will try to find a Transition that goes from the currently playing Snip to the Snip that the Object wants to play (assuming should_transition was marked as true when snip_play(Snip, should_transition?) was executed). If there is a Transition with a “to” and “from” that matches the currently playing Snip and desired Snip then the Object will play the Transition’s “use” Snip and queue up the desired Snip. Note: Transitions only work in one direction. If you want a Transition from Snip1 to Snip2 and you also want a Transition from Snip2 to Snip1 then you will need 2 Transitions with the to and from set properly.
-# Loops
+## Loops
 * A Loop is a struct. It is added to a Snip. When an Object is playing a Snip with a Loop then it will repeat the Loop the number of times as determined by the Loop’s repeat count. Just a note: The frames in a Loop will be played once even if the Loop’s repeat count is 0. So if you want the frames in a Loop to play 3 times then you should set the repeat count to 2. Also, if you wish to completely skip a Loop then set its repeat count to less than 0.
-# Note about frames in a Snip
+## Note about frames in a Snip
 The frame number in a Snip may not match up with the corresponding Sprite’s sub-image number. For example, if you create a Snip by taking sub-images 3 through 6 of a Sprite then the sub-image at 3 will be the Snip’s frame 0. This applies when creating Loops and setting individual frame speeds and frame scripts.
 
-## How to use:
+# How to use:
 For every Object that you want to animate you must add the event functions to the proper events in the Object:
 * snip_create_event() to the Create Event
 * snip_step_event() to the Step Event
@@ -35,21 +35,21 @@ For every Object that you want to animate you must add the event functions to th
 * Set the script that a frame should execute by using snip_set_frame_script(Snip, frame, script)
 * Add a successor Snip to play when the given Snip is finished playing using snip_set_successor(Snip, successor, [should transition?])
 * Set a Snip to continually repeat or to freeze when it finishes playing using snip_set_repeat(Snip, repeat?)
-# You can control the object Snip playback using the various control functions:
+## You can control the object Snip playback using the various control functions:
 * snip_play(Snip, use_transition?) tells the Object to immediately play the given Snip. If the Object should use a Transition then it will play the Transition Snip and queue up the given Snip to play when the Transition finished
 * snip_play_next(Snip, use_transition?) tells the Object to play the given Snip when the current Snip reaches the end. If the Object should use a Transition then it will play the Transition Snip and queue up the given Snip to play when the Transition finished
 * snip_pause() / snip_resume() will tell the Object to pause/resume playing its current Snip. Note: Don’t confuse snip_play(Snip, should transition?) with snip_resume(). 
 * snip_global_pause() / snip_global_resume() will tell all Objects using Snips to stop playing or continue playing their current Snips. These two functions do not change whether an individual Object has paused its Snip.
 * snip_is_playing(Snip, check_transition?) will check if the Object is playing the given Snip. If check_transitions is true then it will also check to see if the Object is playing a Transition Snip that will lead to the given Snip
-# Snips, Transitions, and Loops can be destroyed with these functions. Note: destroying a Snip will destroy all Loops and Transitions that are associated with it
+## Snips, Transitions, and Loops can be destroyed with these functions. Note: destroying a Snip will destroy all Loops and Transitions that are associated with it
 * snip_destroy_snip(Snip)
 * snip_destroy_loop(Loop)
 * snip_destroy_transition(Transition)
-#Last but not least: the arbiter functions.
+## Arbiter functions.
 There are a lot of those so I won’t go over them all in detail. The general idea is that they exist so that you don’t have to change variables directly. You should use functions like snip_set_sprite(Snip, Sprite) instead of using something like Snip.snip_sprite = Sprite. Directly changing variables could cause errors so I encourage you to use the get and set functions.
 
 Overview for how to replicate the demo:
-# Blue Cowboy:
+## Blue Cowboy:
 * Add event Scripts to the events (Create, Step, Animation End)
 * The blue cowboy only uses one Sprite with one Snip. Create the Snip in the Create Event. It’s a simple Snip that should repeat.
 * The cowboy Snip has 3 Loops. Create them in the Create Event:
@@ -64,7 +64,7 @@ Overview for how to replicate the demo:
 * Start the Snip using snip_start(snip_name) in the Create Event
 That’s it!
 
-# Red Cowboy
+## Red Cowboy
 * Add event Scripts to the events (Create, Step, Animation End)
 * Create 4 Snips in the Create Event:
 ** idle_snip A simple Snip where the cowboy is standing idle with his hands to his side. This Snip should repeat
@@ -80,7 +80,7 @@ That’s it!
 * In the Create Event begin the idle_snip by using snip_start()
 * That’s it! The cowboy will loop through the idle_snip until the user presses space. The cowboy will then draw the gun, fire, and place the gun back into his holster. Then he will continue the idle_snip until the user presses space again
 
-# The Runner:
+## The Runners:
 * Pretty boring so I’ll keep it short
 * The runner is made to show how multiple Objects can share a set of Snips
 * In the demo there is a runner_snip_holder Object that creates 4 Snips in its  Create Event: A run left Snip, a run right Snip, a turn left Snip and a turn right Snip. Transitions between the running Snips are set using the turning Snips
